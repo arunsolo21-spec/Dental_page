@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA | Modern Dental Studio</title>
+    
+    <!-- Fonts: Syne (Headlines) & Space Grotesk (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --bg: #03080a; /* Deep, cool dark teal-black */
+            --surface: #0a1014;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --accent: #2dd4bf; /* Mint Turquoise */
+            --accent-secondary: #0ea5e9; /* Sky Blue */
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+            --ease: cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.5;
+            cursor: default;
+        }
+
+        /* --- GRAIN OVERLAY --- */
+        .grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 0.9;
+        }
+
+        .display-text {
+            font-size: clamp(3rem, 10vw, 7rem);
+            letter-spacing: -0.02em;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 12px; height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* --- UTILS --- */
+        .container {
+            width: 90%;
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .padding-y { padding: 8rem 0; }
+        
+        .btn-main {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: var(--text-main);
+            color: var(--bg);
+            font-family: var(--font-body);
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: 0.4s var(--ease);
+            text-decoration: none;
+            border: 1px solid var(--text-main);
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+        
+        .btn-main:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+            transform: translateY(-5px);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: transparent;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: 0.4s var(--ease);
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(3, 8, 10, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -1px; display: flex; align-items: center; gap: 10px;}
+        .logo i { color: var(--accent); }
+
+        .nav-links { display: flex; gap: 3rem; }
+        .nav-link { 
+            text-decoration: none; 
+            color: #fff; 
+            text-transform: uppercase; 
+            font-size: 0.8rem; 
+            letter-spacing: 1px;
+            position: relative;
+            font-weight: 600;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--accent); transition: 0.3s var(--ease);
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .phone-cta {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-right: 2rem;
+            color: var(--text-main);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Blob Background */
+        .blob {
+            position: absolute;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--accent-secondary) 100%);
+            filter: blur(80px);
+            opacity: 0.2;
+            border-radius: 50%;
+            animation: float 10s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        .blob-1 { width: 600px; height: 600px; top: -150px; right: -150px; }
+        .blob-2 { width: 500px; height: 500px; bottom: -100px; left: -100px; animation-delay: -5s; background: linear-gradient(180deg, #2dd4bf 0%, #0ea5e9 100%); }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-30px, 50px) scale(1.1); }
+        }
+
+        .hero-content { position: relative; z-index: 2; max-width: 1000px; }
+        
+        .hero-tags {
+            display: flex; gap: 20px; margin-bottom: 2rem;
+            font-family: var(--font-body); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;
+            color: var(--accent); font-weight: 700;
+        }
+
+        /* --- SCROLLING MARQUEE --- */
+        .marquee-container {
+            background: var(--surface);
+            padding: 1rem 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .marquee-content {
+            white-space: nowrap;
+            display: flex;
+            animation: scroll 30s linear infinite;
+        }
+
+        .marquee-item {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-right: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .marquee-item i { color: var(--accent); }
+
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- BENTO GRID (SERVICES) --- */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 320px;
+            gap: 20px;
+            margin-top: 3rem;
+        }
+
+        .bento-card {
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: 0.4s var(--ease);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .bento-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; opacity: 0.4; transition: 0.5s;
+            z-index: 0;
+            filter: grayscale(100%);
+        }
+
+        .bento-card:hover .bento-bg { transform: scale(1.1); opacity: 0.2; filter: grayscale(0%); }
+        .bento-card:hover { border-color: var(--accent); }
+        
+        .bento-content { position: relative; z-index: 2; }
+        .bento-title { font-size: 2rem; margin-bottom: 0.5rem; }
+        .bento-sub { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+        .span-2 { grid-column: span 2; }
+        .row-2 { grid-row: span 2; }
+
+        /* --- TREATMENTS GRID --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: 0.3s;
+        }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+
+        .product-icon {
+            width: 60px; height: 60px;
+            background: rgba(45, 212, 191, 0.1);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-meta {
+            display: flex; justify-content: space-between; align-items: flex-start;
+        }
+        
+        .product-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .product-price { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+        .product-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+        /* --- STATS --- */
+        .stats-section {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin-top: 4rem;
+        }
+
+        .stat-item {
+            padding: 4rem 2rem;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        .stat-item:last-child { border-right: none; }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .stat-label { color: var(--accent); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+
+        /* --- FOOTER --- */
+        footer { padding: 8rem 5% 4rem; position: relative; }
+        .footer-cta {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-family: var(--font-display);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 4rem;
+            text-transform: uppercase;
+        }
+        .footer-cta span { color: var(--text-muted); font-family: var(--font-body); font-size: 1.2rem; display: block; margin-bottom: 1rem; letter-spacing: 2px; text-transform: none; }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 3rem;
+        }
+        .socials a { display: block; font-size: 1rem; margin-bottom: 1rem; color: var(--text-muted); transition: 0.3s; }
+        .socials a:hover { color: var(--accent); padding-left: 10px; }
+
+        /* --- MOBILE ADAPTATION --- */
+        @media (max-width: 1024px) {
+            .nav-links { display: none; }
+            .phone-cta { display: none; }
+            .bento-grid { grid-template-columns: 1fr; grid-auto-rows: 250px; }
+            .span-2 { grid-column: span 1; }
+            .row-2 { grid-row: span 1; }
+            .stats-section { grid-template-columns: 1fr 1fr; }
+            .stat-item:nth-child(2) { border-right: none; }
+            .stat-item { border-bottom: 1px solid rgba(255,255,255,0.1); }
+            .footer-grid { grid-template-columns: 1fr; gap: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grain"></div>
+
+    <nav>
+        <div class="logo"><i class="fas fa-tooth"></i> LUMINA<span>.</span></div>
+        <div class="nav-links">
+            <a href="#treatments" class="nav-link">Treatments</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#technology" class="nav-link">Technology</a>
+            <a href="#smile-gallery" class="nav-link">Smile Gallery</a>
+        </div>
+        <div style="display: flex; align-items: center;">
+            <a href="tel:+18005550199" class="phone-cta"><i class="fas fa-phone-alt" style="margin-right: 8px; color: var(--accent);"></i> (800) 555-0199</a>
+            <a href="#book" class="btn-main" style="padding: 0.8rem 1.5rem; font-size: 0.8rem;">Book Visit</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        
+        <div class="container hero-content">
+            <div class="hero-tags">
+                <span>// Aesthetic Dentistry</span>
+                <span>// New York City</span>
+            </div>
+            <h1 class="display-text">
+                THE FUTURE OF <br>
+                <span style="color: transparent; -webkit-text-stroke: 2px #fff;">YOUR SMILE</span> <br>
+                STARTS HERE.
+            </h1>
+            <p style="margin-top: 2rem; max-width: 500px; color: var(--text-muted); font-size: 1.1rem;">
+                Experience dental care reimagined. Where advanced technology meets spa-like comfort for a transformative smile journey.
+            </p>
+            <div style="margin-top: 3rem; display: flex; gap: 1rem;">
+                <a href="#book" class="btn-main">Book Appointment</a>
+                <a href="#treatments" class="btn-outline">View Services</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MARQUEE (TECH) -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <div class="marquee-item"><i class="fas fa-star"></i> Invisalign Diamond Provider</div>
+            <div class="marquee-item"><i class="fas fa-bolt"></i> 3D Digital Scanners</div>
+            <div class="marquee-item"><i class="fas fa-gem"></i> Porcelain Veneers</div>
+            <div class="marquee-item"><i class="fas fa-magic"></i> Laser Whitening</div>
+            <div class="marquee-item"><i class="fas fa-star"></i> Invisalign Diamond Provider</div>
+            <div class="marquee-item"><i class="fas fa-bolt"></i> 3D Digital Scanners</div>
+        </div>
+    </div>
+
+    <!-- SERVICES (BENTO GRID) -->
+    <section class="padding-y" id="about">
+        <div class="container">
+            <div class="section-title">Why Choose Lumina</div>
+            
+            <div class="bento-grid">
+                <!-- Cosmetic -->
+                <a href="#" class="bento-card span-2 row-2">
+                    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=2070&auto=format&fit=crop" class="bento-bg" alt="Smile">
+                    <div class="bento-content">
+                        <div class="bento-sub"><i class="fas fa-sparkles"></i> Aesthetic</div>
+                        <h3 class="bento-title">Cosmetic Dentistry</h3>
+                        <p style="color: #ccc;">Veneers, Whitening, and Smile Makeovers designed by master ceramists.</p>
+                    </div>
+                </a>
+
+                <!-- Tech -->
+                <a href="#" class="bento-card">
+                    <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?q=80&w=2069&auto=format&fit=crop" class="bento-bg" alt="Tech">
+                    <div class="bento-content">
+                        <div class="bento-sub"><i class="fas fa-microchip"></i> Modern</div>
+                        <h3 class="bento-title">Advanced Tech</h3>
+                    </div>
+                </a>
+
+                <!-- Ortho -->
+                <a href="#" class="bento-card">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?q=80&w=2070&auto=format&fit=crop" class="bento-bg" alt="Braces">
+                    <div class="bento-content">
+                        <div class="bento-sub"><i class="fas fa-teeth"></i> Align</div>
+                        <h3 class="bento-title">Invisalign</h3>
+                    </div>
+                </a>
+
+                <!-- Implants -->
+                <a href="#" class="bento-card span-2">
+                    <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?q=80&w=2070&auto=format&fit=crop" class="bento-bg" alt="Doctor">
+                    <div class="bento-content">
+                        <div class="bento-sub"><i class="fas fa-heart"></i> Restore</div>
+                        <h3 class="bento-title">Dental Implants</h3>
+                        <p style="color: #ccc;">Permanent solutions for missing teeth with natural aesthetics.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNATURE TREATMENTS -->
+    <section id="treatments" class="padding-y">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem;">
+                <h2 class="section-title" style="margin-bottom: 0;">Signature Treatments</h2>
+                <a href="#book" style="color: var(--accent); text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Full Price List</a>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Service 1 -->
+                <div class="product-card">
+                    <div class="product-icon"><i class="far fa-gem"></i></div>
+                    <div class="product-meta">
+                        <h3 class="product-title">Porcelain Veneers</h3>
+                        <span class="product-price">from $1,200</span>
+                    </div>
+                    <p class="product-desc">Ultra-thin, custom-made shells to cover the front surface of teeth.</p>
+                    <a href="#book" class="btn-outline" style="padding: 0.8rem 1.5rem; font-size: 0.8rem; width: 100%; text-align: center;">Book Consult</a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="product-card">
+                    <div class="product-icon"><i class="fas fa-magic"></i></div>
+                    <div class="product-meta">
+                        <h3 class="product-title">Laser Whitening</h3>
+                        <span class="product-price">$550</span>
+                    </div>
+                    <p class="product-desc">Professional in-office whitening up to 8 shades lighter in one hour.</p>
+                    <a href="#book" class="btn-outline" style="padding: 0.8rem 1.5rem; font-size: 0.8rem; width: 100%; text-align: center;">Book Session</a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="product-card">
+                    <div class="product-icon"><i class="fas fa-tooth"></i></div>
+                    <div class="product-meta">
+                        <h3 class="product-title">Invisalign Clear</h3>
+                        <span class="product-price">from $3,500</span>
+                    </div>
+                    <p class="product-desc">The clear alternative to braces. Straighten teeth without metal.</p>
+                    <a href="#book" class="btn-outline" style="padding: 0.8rem 1.5rem; font-size: 0.8rem; width: 100%; text-align: center;">Start Journey</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-section">
+        <div class="stat-item">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">5k+</div>
+            <div class="stat-label">Smiles Restored</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Emergency Care</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">4.9</div>
+            <div class="stat-label">Google Rating</div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTACT -->
+    <footer id="book">
+        <div class="container">
+            <div class="footer-cta">
+                <span>Ready for your new smile?</span>
+                BOOK YOUR <br> VISIT TODAY.
+            </div>
+            
+            <form style="display: flex; gap: 10px; max-width: 600px; margin-bottom: 4rem; flex-wrap: wrap;">
+                <input type="text" placeholder="FULL NAME" style="flex: 1 1 200px; background: transparent; border: 1px solid #333; padding: 1rem; color: #fff; font-family: var(--font-body);">
+                <input type="tel" placeholder="PHONE NUMBER" style="flex: 1 1 200px; background: transparent; border: 1px solid #333; padding: 1rem; color: #fff; font-family: var(--font-body);">
+                <button class="btn-main" style="padding: 1rem 2rem; width: 100%;">Request Call Back</button>
+            </form>
+
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="margin-bottom: 1rem;"><i class="fas fa-tooth"></i> LUMINA<span>.</span></div>
+                    <p style="color: var(--text-muted);">© 2025 Lumina Dental Studio.<br>Designing confidence.</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1rem; color: var(--text-muted);">Location</h4>
+                    <p style="color: #fff; margin-bottom: 10px;">1200 Dental Plaza,<br>New York, NY 10012</p>
+                    <p style="color: var(--accent); font-weight: 700;">(800) 555-0199</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1rem; color: var(--text-muted);">Patient Info</h4>
+                    <div class="socials">
+                        <a href="#">Patient Portal</a>
+                        <a href="#">Insurance Accepted</a>
+                        <a href="#">Financing Options</a>
+                        <a href="#">Post-Op Instructions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
